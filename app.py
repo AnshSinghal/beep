@@ -7,8 +7,18 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from jobfeed.feed import fresher_feed, load, search
 
-DATA_PATH = Path(__file__).resolve().parent / "data" / "jobs.json"
-JOBS = load(DATA_PATH)
+def _jobs_file():
+    candidates = [
+        Path(__file__).resolve().parent / "data" / "jobs.json",
+        Path.cwd() / "data" / "jobs.json",
+    ]
+    for path in candidates:
+        if path.is_file():
+            return path
+    return candidates[0]
+
+
+JOBS = load(_jobs_file())
 
 app = FastAPI(
     title="Job Feed API",

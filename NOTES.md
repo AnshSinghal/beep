@@ -5,4 +5,4 @@ a senior post was hiding a fresher post for the same company role and city i fou
 i now take the lowest year match the city either way and keep one copy of a repeated post
 search is on the feed and /jobs can filter by city and role newest first with freshers on unless you turn that off
 i did not add a database a frontend or pages of results this only has to serve the feed
-it works on my machine the vercel files are in the repo i have not put a live url up yet
+it is live at https://beep-blue.vercel.app
