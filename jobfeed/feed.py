@@ -81,3 +81,26 @@ def dedupe(jobs):
 def fresher_feed(jobs):
     freshers = [j for j in jobs if is_fresher(j)]
     return [dict(j, city=normalize_city(j["city"])) for j in dedupe(freshers)]
+
+
+def search(jobs, city=None, role_contains=None, fresher_only=True):
+    """Filter, normalize, dedupe, and return jobs sorted newest first."""
+    if fresher_only:
+        results = fresher_feed(jobs)
+    else:
+        results = [dict(j, city=normalize_city(j["city"])) for j in dedupe(jobs)]
+
+    if city is not None and city.strip():
+        target_city = normalize_city(city)
+        results = [j for j in results if j["city"] == target_city]
+
+    if role_contains is not None and role_contains.strip():
+        needle = role_contains.strip().lower()
+        results = [
+            j
+            for j in results
+            if needle in j.get("title", "").lower()
+            or needle in j.get("company", "").lower()
+        ]
+
+    return sorted(results, key=lambda j: j.get("posted_on") or "", reverse=True)
